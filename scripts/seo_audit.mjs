@@ -335,7 +335,7 @@ if (!/href="#faq"/.test(articlePageText) || !/href="#next-step"/.test(articlePag
 if (!/<nav className="card toc" aria-label="Article table of contents">/.test(articlePageText) || !/<ol>/.test(articlePageText) || !/<li key=\{section\.id\}>/.test(articlePageText)) {
   failures.push("app/blog/[slug]/page.jsx: article table of contents should be a labeled nav with ordered-list semantics.");
 }
-if (!/"@type":\s*"FAQPage"/.test(articlePageText) || !/"@id":\s*`\$\{articleUrl\}#faq`/.test(articlePageText) || !/isAccessibleForFree:\s*true/.test(articlePageText) || !/publisher:\s*organization/.test(articlePageText) || !/reviewedBy:\s*editorialAuthor/.test(articlePageText) || !/publishingPrinciples:\s*`\$\{siteUrl\}\/editorial-policy`/.test(articlePageText) || !/mainEntityOfPage:\s*\{[\s\S]*"@type":\s*"WebPage"[\s\S]*"@id":\s*articleUrl[\s\S]*mainEntity:\s*post\.faq\.map/.test(articlePageText)) {
+if (!/"@type":\s*"FAQPage"/.test(articlePageText) || !/"@id":\s*`\$\{articleUrl\}#faq`/.test(articlePageText) || !/isAccessibleForFree:\s*true/.test(articlePageText) || !/publisher:\s*organization/.test(articlePageText) || !/reviewedBy:\s*editorialAuthor/.test(articlePageText) || !/publishingPrinciples:\s*`\$\{siteUrl\}\/editorial-policy`/.test(articlePageText) || !/mainEntityOfPage:\s*\{[\s\S]*"@type":\s*"WebPage"[\s\S]*"@id":\s*articleUrl[\s\S]*mainEntity:\s*(?:post\.faq|faqItems)\.map/.test(articlePageText)) {
   failures.push("app/blog/[slug]/page.jsx: FAQPage JSON-LD should expose stable @id, publisher, review, free-access, editorial-policy, and WebPage context.");
 }
 if (!/<dl>/.test(articlePageText) || !/<dt>\{item\.question\}<\/dt>/.test(articlePageText) || !/<dd>\{item\.answer\}<\/dd>/.test(articlePageText)) {

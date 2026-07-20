@@ -572,7 +572,7 @@ async function runChecks() {
   expectText(rankings, "Sort by Score ascending", "/rankings score table should expose keyboard sortable header labels.");
   expectText(rankings, ">DESC</span>", "/rankings score table should expose a stable visible descending sort indicator.");
   expectText(rankings, "currently sorted descending", "/rankings score table should expose screen-reader sort status text.");
-  expectText(rankings, "<time dateTime=\"2026-05-28\">2026-05-28</time>", "/rankings score table should expose semantic review dates.");
+  expectText(rankings, "<time dateTime=\"2026-06-09\">2026-06-09</time>", "/rankings score table should expose semantic review dates.");
   expectText(rankings, "<nav aria-label=\"Rankings next steps\"><ul class=\"trust-link-list\">", "/rankings next-step links should render as a labeled navigation list.");
   expectText(rankings, "/calculator", "/rankings should link to the calculator.");
   expectText(rankings, "/legal#attribution", "/rankings should link to data attribution.");
