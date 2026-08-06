@@ -96,6 +96,27 @@ export default function MethodologyPage() {
               </li>
             ))}
           </ul>
+          <h2>How to test the model</h2>
+          <p>
+            A useful review starts by separating facts from assumptions. First write down the system size, installed price, expected annual production, retail rate, export-credit treatment, financing cost, and any incentive assumption in the quote. Then compare each item with the matching input category above. If a quote uses a different unit, date, or policy definition, normalize it before comparing the result. A cheaper price per watt can still produce a weaker outcome if production or export value is modeled more aggressively.
+          </p>
+          <p>
+            Next run a sensitivity check. Lower production, increase installed cost, reduce the export-credit factor, and remove an incentive assumption when eligibility is uncertain. The point is not to select the most pessimistic number; it is to see which input controls the decision. If a small change in one input moves the payback by several years, that input deserves a property-specific document or a current utility confirmation before a contract is considered.
+          </p>
+          <p>
+            The state preview is intentionally less specific than a quote. It uses representative production and public rate, cost, and policy context so locations can be compared on one frame. It does not know a roof&apos;s azimuth, shading, structural work, household load shape, battery dispatch, or financing terms. Use the <Link href="/calculator">calculator</Link> to replace the public assumptions with a transparent scenario, then keep the quote and bill beside the output so the comparison can be audited later.
+          </p>
+          <p>
+            A model result is strongest when its date and source trail are visible. The data registry records review dates for the state rows, and the source cards above identify the public organization used for each input family. A review date is not a freshness guarantee for every local tariff. It tells the reader when the site last checked the underlying reference and where to begin a new check. Policy pages, utility tariffs, tax rules, and installer pricing can change independently.
+          </p>
+          <h3>Minimum questions before relying on a quote</h3>
+          <ol>
+            <li>Which utility tariff and export-credit rule are used, and what document supports them?</li>
+            <li>What production loss, shade, degradation, and battery assumptions are included?</li>
+            <li>Is the installed price before or after incentives, financing, and required electrical work?</li>
+            <li>Which incentive assumptions require tax eligibility or an application deadline?</li>
+            <li>What part of the proposal changes if the household uses more power during solar hours?</li>
+          </ol>
           <h2>What the model excludes</h2>
           <ul className="model-exclusion-list" aria-label="Solar payback model exclusions">
             <li>Roof orientation, shading, panel choice, financing, and household usage can change the result.</li>

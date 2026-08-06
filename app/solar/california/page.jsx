@@ -119,6 +119,20 @@ export default function CaliforniaPage() {
           <p>
             The source registry records review dates and the policy source explicitly asks readers to verify the current utility tariff. If a link or label is outdated, report the page and supporting source through the <Link href="/contact">contact page</Link>. For model boundaries, read the <Link href="/methodology">methodology</Link>; for privacy, advertising, and attribution details, read the <Link href="/legal">legal page</Link>.
           </p>
+          <h2>Practical verification sequence</h2>
+          <p>
+            Before treating this snapshot as useful for a home, move from the broad state context to the address-specific evidence. Keep the latest electric bill, the utility name, the proposed system size, the installer production estimate, the export-credit explanation, and the financing offer together. The comparison is much easier when every number has a unit and a date.
+          </p>
+          <ol>
+            <li>Confirm the utility territory and compare the quoted retail rate with the bill.</li>
+            <li>Ask how the proposal models self-consumption, exported energy, fixed charges, and battery losses.</li>
+            <li>Check whether the production estimate includes roof orientation, shade, weather, and system losses.</li>
+            <li>Separate installed price, financing, tax assumptions, and local incentives before comparing payback.</li>
+            <li>Run the same inputs in the <Link href="/calculator">calculator</Link> and test a conservative case.</li>
+          </ol>
+          <p>
+            If the installer cannot explain one of those inputs, the missing explanation is more important than the displayed score. Use the public source links as a starting point, request the current utility or program document, and keep the page&apos;s source date in your notes. That process turns the state hub into a checklist for a better question rather than a substitute for a property review.
+          </p>
           <p className="disclaimer">
             Source attribution and data-use notes are listed in the{" "}
             <Link href="/legal#attribution">Solar Payback Map attribution policy</Link>.

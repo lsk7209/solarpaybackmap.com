@@ -95,6 +95,25 @@ export default function EditorialPolicyPage() {
             <li>Scheduled articles are visible only after their publication time and are added to sitemap and RSS feeds dynamically.</li>
           </ul>
 
+          <h2>What an article should not imply</h2>
+          <p>
+            A source-backed article should distinguish a public average from a household fact, a policy description from an eligibility decision, and a model output from a financial recommendation. It should not imply that a named source has reviewed Solar Payback Map, that an advertiser can influence a conclusion, or that a payback band guarantees a return for a particular property. Where the evidence is incomplete, the article should say what is unknown and give the reader a practical verification step.
+          </p>
+          <p>
+            The same rule applies to tools and rankings. A calculator can expose an equation, but it cannot perform a roof inspection or determine a tax position. A state ranking can organize public inputs, but it cannot choose a system size, installer, financing product, or utility tariff. Editorial pages therefore keep the assumptions, limits, source date, and next action close to the claim instead of hiding them in a generic footer.
+          </p>
+          <h3>Claim review questions</h3>
+          <ol>
+            <li>Can the reader identify the exact public source and the role it plays?</li>
+            <li>Is the number dated, labeled as an average or scenario, and separated from a property-specific promise?</li>
+            <li>Does the page explain which local or household facts could change the conclusion?</li>
+            <li>Is there an internal next step and a clear correction path?</li>
+            <li>Would the wording remain accurate if an advertiser or referral relationship changed?</li>
+          </ol>
+          <p>
+            These questions are also used when refreshing older pages. A rewrite should preserve useful source context, remove unsupported certainty, and make the smallest correction needed to restore a traceable claim. Adding words without improving the evidence trail is not considered an editorial improvement.
+          </p>
+
           <h2>Corrections and updates</h2>
           <p>
             If a public source changes, an incentive expires, or a utility tariff materially changes
