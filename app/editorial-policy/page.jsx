@@ -113,6 +113,9 @@ export default function EditorialPolicyPage() {
           <p>
             These questions are also used when refreshing older pages. A rewrite should preserve useful source context, remove unsupported certainty, and make the smallest correction needed to restore a traceable claim. Adding words without improving the evidence trail is not considered an editorial improvement.
           </p>
+          <p>
+            A finished review also checks the reader&apos;s next action. The page should make clear whether the reader needs a current tariff, a production document, a quote comparison, a tax-eligibility question, or a correction request. That distinction keeps a general educational page useful without turning it into a lead form or a personalized recommendation.
+          </p>
 
           <h2>Corrections and updates</h2>
           <p>

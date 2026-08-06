@@ -122,6 +122,9 @@ export default function CalculatorPage() {
             <p>
               Public source values have review dates and may not match a current utility tariff or a current installer quote. Recheck the local source, ask what date a quote uses, and send corrections through the <Link href="/contact">contact page</Link> when a source link, label, or calculation explanation needs attention.
             </p>
+            <p>
+              For a reproducible comparison, save the date, unit, and value for every input beside the calculator result. Record whether the number came from a bill, a proposal, a public table, or a policy document. When an installer changes one assumption, change only that input first so the effect is visible. This simple record prevents a favorable output from being compared with a different quote basis and makes later source updates easier to audit.
+            </p>
           </section>
           <nav aria-label="Calculator next steps">
             <ul className="trust-link-list">
