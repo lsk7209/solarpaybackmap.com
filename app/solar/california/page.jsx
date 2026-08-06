@@ -83,6 +83,42 @@ export default function CaliforniaPage() {
           </dl>
           <h2>Policy note</h2>
           <p>NEM 3.0 credits exported power at lower, time-varying values than the former retail-credit structure. That can extend payback for systems that export heavily.</p>
+          <h2>How to use the California snapshot</h2>
+          <p>
+            The Worth-It Score is a compact comparison signal assembled from the state row&apos;s rate, production, installed-cost, export-credit, and policy inputs. It is not a property assessment. The displayed 8-12 year payback band is a screening range for the state-level scenario, not a promise that every California roof will reach payback in that period. Shade, roof direction, annual usage, battery operation, financing, installer pricing, and utility territory can move the result substantially.
+          </p>
+          <p>
+            The 31.8c figure is a sample retail-rate input in the site&apos;s state data. It should not be treated as a household bill, a guaranteed future rate, or a tariff for every utility. Before using the number in a quote discussion, compare it with the current bill and the utility material for the address. Also ask whether the proposal models self-consumption, export credits, fixed charges, battery losses, degradation, and any financing cost.
+          </p>
+          <p>
+            NEM 3.0 is a policy label in this snapshot. The practical value of exported power can depend on the utility, the interconnection arrangement, the application or approval date, the system configuration, and the household&apos;s load shape. A policy label alone cannot answer whether a battery is worthwhile or whether a particular proposal will be approved. Use this page to identify questions, then verify current requirements and tariff language before making a financial decision.
+          </p>
+          <h2>What can change the result</h2>
+          <ul>
+            <li>Retail rate, fixed charges, and the utility territory used in the quote.</li>
+            <li>Roof orientation, shade, weather, system losses, and the production estimate supplied by the installer.</li>
+            <li>Installed cost, maintenance, replacement assumptions, financing rate, and contract terms.</li>
+            <li>How much generation the household uses directly instead of exporting.</li>
+            <li>Export-credit rules, interconnection requirements, and program details at the time of application.</li>
+            <li>Tax-credit eligibility and the timing of any federal or local incentive.</li>
+          </ul>
+          <h2>Data and source review</h2>
+          <p>
+            The California row keeps separate fields for the retail-rate context, installed-cost context, representative production, export-credit factor, and policy label. That separation makes it possible to test a different assumption in the calculator instead of hiding every factor inside one score. The current page uses the same public source registry as the state rankings and methodology. Each source has a specific role, and none of the organizations below endorses Solar Payback Map.
+          </p>
+          <ul className="trust-link-list" aria-label="California solar public source links">
+            {sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} target="_blank" rel="noreferrer noopener">
+                  {source.name}
+                </a>{" "}
+                — {source.role}.
+              </li>
+            ))}
+          </ul>
+          <p>
+            The source registry records review dates and the policy source explicitly asks readers to verify the current utility tariff. If a link or label is outdated, report the page and supporting source through the <Link href="/contact">contact page</Link>. For model boundaries, read the <Link href="/methodology">methodology</Link>; for privacy, advertising, and attribution details, read the <Link href="/legal">legal page</Link>.
+          </p>
           <p className="disclaimer">
             Source attribution and data-use notes are listed in the{" "}
             <Link href="/legal#attribution">Solar Payback Map attribution policy</Link>.
