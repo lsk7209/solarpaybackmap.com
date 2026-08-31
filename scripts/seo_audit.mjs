@@ -247,8 +247,8 @@ if (!/<nav aria-label="Helpful Solar Payback Map pages">/.test(notFoundText) || 
 if (!/<dl className="not-found-link-meta" aria-label=\{`\$\{link\.label\} recovery path`\}>/.test(notFoundText) || !/<dt>Recovery path<\/dt>/.test(notFoundText) || !/<dd>\{link\.description\}<\/dd>/.test(notFoundText)) {
   failures.push("app/not-found.jsx: 404 recovery link descriptions should render as labeled description-list metadata.");
 }
-if (!/metadata\s*=\s*\{/.test(notFoundText) || !/robots\s*:\s*\{/.test(notFoundText) || !/index\s*:\s*false/.test(notFoundText) || !/follow\s*:\s*false/.test(notFoundText)) {
-  failures.push("app/not-found.jsx: 404 page should explicitly declare noindex,nofollow robots metadata.");
+if (!/metadata\s*=\s*\{/.test(notFoundText) || !/alternates\s*:\s*\{\s*canonical\s*:\s*null\s*,?\s*\}/.test(notFoundText)) {
+  failures.push("app/not-found.jsx: 404 page should clear inherited canonical metadata without duplicating Next.js noindex handling.");
 }
 
 const manifestRouteText = fs.readFileSync(path.join(root, "app/manifest.js"), "utf8");

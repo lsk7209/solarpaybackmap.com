@@ -167,7 +167,11 @@ async function runChecks() {
   expectStatus(notFound, 404, "/missing-solar-payback-page");
   expectText(notFound, "This page is not in the dataset yet.", "404 page should render useful recovery copy.");
   expectText(notFound, "noindex", "404 page should expose noindex robots metadata.");
-  expectText(notFound, "nofollow", "404 page should expose nofollow robots metadata.");
+  expectNotText(notFound, '<link rel="canonical"', "404 page should not inherit a canonical URL.");
+  const notFoundRobots = notFound.text.match(/<meta name="robots"/g) || [];
+  if (notFoundRobots.length !== 1) {
+    failures.push(`404 page should emit exactly one robots tag; found ${notFoundRobots.length}.`);
+  }
   expectText(notFound, "aria-label=\"Helpful Solar Payback Map pages\"", "404 page should expose a labeled recovery navigation.");
   expectText(notFound, "<ul class=\"not-found-links\"", "404 recovery links should render as a semantic list.");
   expectText(notFound, "<dl class=\"not-found-link-meta\" aria-label=", "404 recovery link descriptions should render as labeled metadata.");

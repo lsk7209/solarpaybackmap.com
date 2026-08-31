@@ -25,9 +25,8 @@ const recoveryLinks = [
 
 export const metadata = {
   title: "Page not found | Solar Payback Map",
-  robots: {
-    index: false,
-    follow: false,
+  alternates: {
+    canonical: null,
   },
 };
 
