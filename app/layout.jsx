@@ -1,3 +1,4 @@
+import AffiliateFleetScript from 'next/script';
 import Script from "next/script";
 import { Newsreader, Public_Sans } from "next/font/google";
 import "./globals.css";
@@ -204,6 +205,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+      <AffiliateFleetScript id="affiliate-os-fleet" src="https://multi-dashboard-one.vercel.app/fleet-widget.js" strategy="afterInteractive" />
       </body>
     </html>
   );
