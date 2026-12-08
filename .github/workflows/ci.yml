@@ -17,5 +17,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node --test scripts/residential-calculator.test.mjs
       - run: npm run lint
       - run: npm run build

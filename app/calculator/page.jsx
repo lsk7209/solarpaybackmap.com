@@ -8,7 +8,7 @@ import { sources } from "@/lib/solar-data";
 export const metadata = createMetadata({
   title: "Solar Payback Calculator",
   description:
-    "Solar payback calculator for residential systems using system size, installed cost, electricity rate, production, and export-credit assumptions.",
+    "Solar payback calculator for residential systems using system size, installed cost, electricity rate, production, and blended output-value assumptions.",
   path: "/calculator",
   keywords: ["solar payback calculator", "residential solar calculator", "solar savings estimate", "solar system cost", "export credit assumptions"],
 });
@@ -43,13 +43,13 @@ export default function CalculatorPage() {
           },
           publishingPrinciples: `${siteUrl}/editorial-policy`,
           description:
-            "A residential solar payback calculator for system size, installed cost, electricity rate, production, and export-credit assumptions.",
+            "A residential solar payback calculator for system size, installed cost, electricity rate, production, and blended output-value assumptions.",
           featureList: [
             "System size input",
             "Installed cost per watt input",
             "Electricity rate input",
             "Production estimate input",
-            "Export-credit factor scenario",
+            "Blended output-value scenario",
             "Simple payback and 25-year net estimate",
           ],
         }}
@@ -67,11 +67,11 @@ export default function CalculatorPage() {
           <dl className="calculator-page-summary" aria-label="Solar payback calculator scope summary">
             <div>
               <dt>Inputs used</dt>
-              <dd>System size, installed cost, retail electricity rate, production estimate, and export-credit factor.</dd>
+              <dd>System size, installed cost, retail electricity rate, production estimate, and blended output-value factor.</dd>
             </div>
             <div>
               <dt>Outputs shown</dt>
-              <dd>Net cost after federal credit, annual savings, simple payback, and 25-year net estimate.</dd>
+              <dd>Installed cost before incentives, annual savings, simple payback, and 25-year net estimate.</dd>
             </div>
             <div>
               <dt>Best use</dt>
@@ -94,13 +94,13 @@ export default function CalculatorPage() {
               This calculator is a screening tool for comparing assumptions. It does not inspect your roof, read a utility bill, select an installer, or predict the exact production of a specific address. The result is useful when the same inputs are tested across several quotes, because it makes optimistic assumptions easier to see before you spend time on a proposal.
             </p>
             <p>
-              The gross-cost screen starts with system size in kilowatts, converts that value to watts, and multiplies it by the installed cost per watt used by the selected scenario. The calculator then applies its displayed 30% federal-credit scenario to show a net-cost estimate. That scenario is not a finding that a household qualifies for a credit. Check current eligibility, timing, and tax guidance with the <a href="https://www.irs.gov/credits-deductions/residential-clean-energy-credit" target="_blank" rel="noreferrer noopener">Internal Revenue Service</a> and a qualified tax professional before relying on it.
+              Installed cost is system size in watts times the quoted cost per watt. This screen is for new installations and assumes no federal residential clean energy credit (Section 25D) or other incentives. The IRS says the credit is unavailable for expenditures after December 31, 2025; for an installation, the IRS generally uses the completion date, not when you paid. For an earlier installation, check the <a href="https://www.irs.gov/instructions/i5695" target="_blank" rel="noreferrer noopener">IRS Form 5695 instructions</a> for eligibility. This estimate is not tax advice.
             </p>
             <p>
-              Annual savings combine the system size, an annual production estimate, the retail electricity rate, and the export-credit factor. A factor of 1.0 represents a full-retail scenario in the model; a lower factor represents a more conservative value for exported production. This is why two homes with the same system size can have different results. Household usage, the timing of consumption, utility fixed charges, demand charges, battery dispatch, shade, roof orientation, equipment degradation, financing, and installer pricing can all change the real outcome.
+              The calculator applies one blended share of retail value to all generation. For example, if 60% of production offsets retail-priced use and the remaining 40% earns 55% of retail when exported, their blended value is 82% of retail. The presets are sensitivity tests, not tariff estimates. This tool does not calculate self-use, hourly export credits, fixed utility charges, battery dispatch, or financing.
             </p>
             <p>
-              Run at least three cases before treating a result as useful: a quote case using the installer&apos;s assumptions, a conservative case with higher cost and lower production, and a local-policy case with the export value you can actually verify. If the payback changes materially between those cases, the important next step is not a more precise decimal. It is to request the missing production, tariff, interconnection, and financing details from the installer or utility.
+              Run at least three cases before treating a result as useful: a quote case using the installer&apos;s assumptions, a conservative case with higher cost and lower production, and a local-policy case with a blended factor supported by your self-use estimate and actual export terms. If the payback changes materially between those cases, the important next step is not a more precise decimal. It is to request the missing production, tariff, interconnection, and financing details from the installer or utility.
             </p>
             <p>
               The 25-year net figure is a model output rather than a promise of savings. It is intended for side-by-side screening and should be read with the estimate disclaimer. Do not use it by itself to decide whether to borrow money, sign a contract, claim a tax benefit, or assume that a policy will remain unchanged. The <Link href="/methodology">methodology page</Link> explains the model boundaries, while the <Link href="/editorial-policy">editorial policy</Link> explains how source dates and corrections are handled.
