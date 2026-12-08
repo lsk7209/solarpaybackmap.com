@@ -1,22 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { calculateNewResidentialScenario, DEFAULT_OUTPUT_VALUE_FACTOR, getOutputValueScenarioLabel as getExportScenarioLabel, OUTPUT_VALUE_SCENARIOS } from "../lib/residential-calculator.js";
 
 export function Calculator() {
   const [systemKw, setSystemKw] = useState(7);
   const [costW, setCostW] = useState(3.1);
   const [rate, setRate] = useState(18);
   const [production, setProduction] = useState(1350);
-  const [exportFactor, setExportFactor] = useState(.85);
+  const [exportFactor, setExportFactor] = useState(DEFAULT_OUTPUT_VALUE_FACTOR);
 
-  const result = useMemo(() => {
-    const gross = systemKw * 1000 * costW;
-    const net = gross * .7;
-    const annual = systemKw * production * (rate / 100) * exportFactor;
-    const payback = annual > 0 ? net / annual : 0;
-    const net25 = annual * 25 * .94 - net;
-    return { gross, net, annual, payback, net25 };
-  }, [systemKw, costW, rate, production, exportFactor]);
+  const result = useMemo(
+    () => calculateNewResidentialScenario({ systemKw, costW, rate, production, valueFactor: exportFactor }),
+    [systemKw, costW, rate, production, exportFactor],
+  );
 
   return (
     <div className="card card-pad calculator">
@@ -47,14 +44,13 @@ export function Calculator() {
             <span className="sr-only" id="production-help">Use annual production between 800 and 2200 kWh per kW.</span>
           </div>
           <div className="field">
-            <label htmlFor="export">Export-credit factor</label>
-            <select id="export" value={exportFactor} aria-describedby="export-help" onChange={(e) => setExportFactor(Number(e.target.value))}>
-              <option value="1">Retail credit</option>
-              <option value=".85">Typical conservative</option>
-              <option value=".55">Net billing</option>
-              <option value=".35">Weak export credit</option>
+            <label htmlFor="export">Blended value of solar output</label>
+            <select id="export" value={exportFactor} aria-describedby="export-help" onChange={(e) => setExportFactor(e.target.value)}>
+              {Object.entries(OUTPUT_VALUE_SCENARIOS).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
-            <span className="sr-only" id="export-help">Choose how much exported solar production is worth compared with retail electricity.</span>
+            <span className="sr-only" id="export-help">One blended value for all electricity produced, relative to your retail rate. This is not an export tariff.</span>
           </div>
         </div>
       </fieldset>
@@ -74,8 +70,8 @@ export function Calculator() {
       </dl>
       <dl className="stat-grid" aria-label="Solar payback calculator results" aria-live="polite" role="status">
         <div className="stat-card">
-          <dt className="dlabel">net cost after 30% credit</dt>
-          <dd><output className="metric" htmlFor="system cost rate production export">${Math.round(result.net).toLocaleString()}</output></dd>
+          <dt className="dlabel">installed cost before incentives</dt>
+          <dd><output className="metric" htmlFor="system cost rate production export">${Math.round(result.gross).toLocaleString()}</output></dd>
         </div>
         <div className="stat-card">
           <dt className="dlabel">estimated annual savings</dt>
@@ -83,14 +79,14 @@ export function Calculator() {
         </div>
         <div className="stat-card">
           <dt className="dlabel">simple payback</dt>
-          <dd><output className="metric" htmlFor="system cost rate production export">{result.payback.toFixed(1)} yrs</output></dd>
+          <dd><output className="metric" htmlFor="system cost rate production export">{result.payback === null ? "Not reached" : result.payback.toFixed(1) + " yrs"}</output></dd>
         </div>
         <div className="stat-card">
           <dt className="dlabel">25-year net estimate</dt>
           <dd><output className="metric" htmlFor="system cost rate production export">${Math.round(result.net25).toLocaleString()}</output></dd>
         </div>
       </dl>
-      <p className="disclaimer">This calculator is a screening estimate. It excludes roof-specific shading, financing, tax appetite, panel selection, and local installer quote variance.</p>
+      <p className="disclaimer">This new-installation screen assumes no federal residential tax credit or other incentives. It excludes roof-specific shading, financing, tax appetite, panel selection, and local installer quote variance.</p>
     </div>
   );
 }
@@ -101,9 +97,3 @@ function clampNumber(value, min, max, fallback) {
   return Math.min(max, Math.max(min, next));
 }
 
-function getExportScenarioLabel(value) {
-  if (value >= 1) return "Retail credit";
-  if (value >= .85) return "Typical conservative";
-  if (value >= .55) return "Net billing";
-  return "Weak export credit";
-}
